@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbital Garden</title>
+  <script type="module" crossorigin src="./assets/index-Px48-zJ-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-kMV1a69m.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <div id="crosshair" class="hidden">+</div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- Intro overlay -->
+  <div id="intro">
+    <div class="intro-card">
+      <h1>Orbital Garden</h1>
+      <p class="subtitle">A walk among the hydrogen atom's wavefunctions</p>
+      <div class="controls-grid">
+        <span class="key">W A S D</span><span>walk</span>
+        <span class="key">Mouse</span><span>look around</span>
+        <span class="key">Shift</span><span>run</span>
+        <span class="key">E</span><span>examine an orbital (when close)</span>
+        <span class="key">G</span><span>start the guided tour</span>
+        <span class="key">Q</span><span>start the field challenge (quiz)</span>
+        <span class="key">H</span><span>start the scavenger hunt</span>
+        <span class="key">B</span><span>open your field notebook</span>
+        <span class="key">Esc</span><span>leave examine mode / release mouse</span>
+      </div>
+      <p class="hint">The garden is arranged in rings by principal quantum number <em>n</em> —
+        the ground state at the centre, the <em>n</em>&nbsp;=&nbsp;4 shell at the outer ring.
+        Every glowing cloud is a real solution of the Schrödinger equation.</p>
+      <div class="intro-buttons">
+        <button id="enter-btn">Explore freely</button>
+        <button id="tour-btn">Take the guided tour</button>
+        <button id="game-btn">Field challenge</button>
+        <button id="hunt-btn">Scavenger hunt</button>
+      </div>
+      <p id="loading-note">growing orbitals… <span id="load-count"></span></p>
+    </div>
+  </div>
+
+  <!-- Resume overlay (after pointer lock loss) -->
+  <div id="resume" class="hidden">
+    <div class="resume-card">Click to resume walking<br/><span>(E to examine, Esc to release the mouse)</span></div>
+  </div>
+
+  <!-- Info panel (examine mode) -->
+  <aside id="info-panel" class="hidden"></aside>
+
+  <!-- Field challenge (game) -->
+  <div id="game-card" class="hidden"></div>
+  <div id="game-summary" class="hidden"></div>
+
+  <!-- Scavenger hunt -->
+  <div id="hunt-card" class="hidden"></div>
+
+  <!-- Field notebook / herbarium -->
+  <div id="notebook" class="hidden"></div>
+
+  <!-- Guided tour card -->
+  <div id="tour-card" class="hidden">
+    <div class="tour-header">
+      <span class="tour-progress"></span>
+      <h2 class="tour-title"></h2>
+    </div>
+    <p class="tour-body"></p>
+    <div class="tour-footer">
+      <button id="tour-exit" class="pill">✕ End tour</button>
+      <div class="tour-nav">
+        <button id="tour-prev" class="pill">← Back</button>
+        <button id="tour-next" class="pill">Next →</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
